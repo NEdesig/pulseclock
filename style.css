@@ -1,0 +1,617 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap');
+
+:root {
+  --accent: #83a9ea;
+  --bg: #000;
+  --white: #f7f7f7;
+  --muted: #777;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+.app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  background: #000;
+  overflow: hidden;
+  touch-action: pan-x;
+  --time-color: var(--accent);
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(22px) scale(.99);
+  transition:
+    opacity .42s var(--ease),
+    transform .55s var(--ease),
+    visibility .42s;
+  padding: env(safe-area-inset-top) 5vw env(safe-area-inset-bottom);
+}
+
+.screen.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.clock-layout {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(100px,22%);
+  align-items: center;
+  gap: 2vw;
+}
+
+.clock-main {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.clock-time {
+  font-size: clamp(7rem,37vw,43rem);
+  line-height: .82;
+  letter-spacing: -.105em;
+  font-weight: 900;
+  color: var(--time-color);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: color .35s ease,filter .35s ease;
+  transform: translateX(-.035em);
+}
+
+.clock-side {
+  height: 66%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 2vh 0;
+}
+
+.date-day {
+  font-size: clamp(1.3rem,4.2vw,3rem);
+  font-weight: 800;
+  color: var(--time-color);
+  letter-spacing: -.05em;
+}
+
+.date-month {
+  font-size: clamp(.65rem,1.4vw,1rem);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .18em;
+  margin-top: .35rem;
+}
+
+.side-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+}
+
+.mini-label {
+  font-size: clamp(.5rem,1vw,.72rem);
+  color: #777;
+  letter-spacing: .18em;
+  font-weight: 700;
+}
+
+.mini-time {
+  font-size: clamp(1.5rem,4vw,2.7rem);
+  font-weight: 800;
+  letter-spacing: -.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.settings-trigger {
+  position: absolute;
+  right: 4.5vw;
+  top: max(22px,env(safe-area-inset-top));
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: #151515;
+  display: grid;
+  place-items: center;
+  opacity: .72;
+  transition: opacity .2s,transform .3s;
+}
+
+.settings-trigger:active {
+  transform: rotate(35deg) scale(.92);
+  opacity: 1;
+}
+
+.settings-trigger svg {
+  width: 19px;
+  fill: #aaa;
+}
+
+.mode-indicator {
+  position: absolute;
+  right: 5vw;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  z-index: 5;
+}
+
+.mode-indicator span {
+  width: 5px;
+  height: 5px;
+  border-radius: 10px;
+  background: #444;
+  transition: height .3s,width .3s,background .3s;
+}
+
+.mode-indicator span.active {
+  height: 23px;
+  background: var(--time-color);
+}
+
+.swipe-hint {
+  position: absolute;
+  bottom: max(15px,env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  letter-spacing: .2em;
+  color: #3f3f3f;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+}
+
+.app.show-hint .swipe-hint {
+  opacity: 1;
+}
+
+.tool-screen {
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(18px,4vh,42px);
+  padding: 4vh 5vw;
+}
+
+.mode-kicker,
+.setting-title {
+  font-size: 11px;
+  letter-spacing: .24em;
+  font-weight: 800;
+  color: #777;
+}
+
+.tool-display {
+  font-size: clamp(5rem,23vw,17rem);
+  line-height: .9;
+  letter-spacing: -.09em;
+  font-weight: 900;
+  color: var(--time-color);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stopwatch-display {
+  font-size: clamp(4rem,17vw,12rem);
+}
+
+.stopwatch-display span {
+  font-size: .42em;
+  letter-spacing: -.04em;
+  opacity: .72;
+}
+
+.timer-progress {
+  width: min(72%,520px);
+  height: 5px;
+  border-radius: 10px;
+  background: #202020;
+  overflow: hidden;
+}
+
+.timer-progress div {
+  height: 100%;
+  width: 0;
+  background: var(--time-color);
+  border-radius: inherit;
+  transition: width .12s linear;
+}
+
+.time-entry {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.time-entry label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.time-entry label span {
+  font-size: 9px;
+  color: #666;
+  letter-spacing: .2em;
+}
+
+.time-entry input {
+  width: 88px;
+  background: #121212;
+  border: 1px solid #252525;
+  border-radius: 13px;
+  color: #fff;
+  text-align: center;
+  padding: 12px 4px;
+  font-size: 25px;
+  font-weight: 800;
+  outline: none;
+}
+
+.time-entry input:focus {
+  border-color: var(--time-color);
+}
+
+.entry-colon {
+  font-size: 30px;
+  color: #666;
+  margin-top: 12px;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  width: min(100%,390px);
+}
+
+.control-button {
+  height: 56px;
+  border-radius: 16px;
+  border: 1px solid #292929;
+  flex: 1;
+  font-size: 14px;
+  font-weight: 800;
+  transition: transform .18s,background .2s;
+}
+
+.control-button:active {
+  transform: scale(.96);
+}
+
+.control-button.secondary {
+  background: #121212;
+  color: #aaa;
+}
+
+.control-button.primary {
+  background: var(--time-color);
+  color: #000;
+  border-color: transparent;
+}
+
+.stopwatch-hint {
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: #666;
+  font-weight: 700;
+}
+
+.settings-screen {
+  align-items: stretch;
+  justify-content: flex-start;
+  overflow-y: auto;
+  display: block;
+  padding: 0 7vw max(28px,env(safe-area-inset-bottom));
+  touch-action: pan-y;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: max(28px,env(safe-area-inset-top)) 0 28px;
+}
+
+.back-button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #282828;
+  background: #111;
+  border-radius: 50%;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.settings-header h1 {
+  font-size: clamp(26px,7vw,38px);
+  letter-spacing: -.06em;
+  margin: 4px 0 0;
+}
+
+.settings-content {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.setting-group {
+  padding: 24px 0;
+  border-top: 1px solid #1e1e1e;
+}
+
+.setting-title {
+  margin-bottom: 18px;
+}
+
+.style-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.style-option {
+  background: #101010;
+  border: 1px solid #292929;
+  border-radius: 17px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  font-size: 12px;
+  color: #bbb;
+}
+
+.style-option.selected {
+  border-color: var(--time-color);
+  color: #fff;
+}
+
+.style-preview {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050505;
+  border-radius: 10px;
+  color: var(--time-color);
+  font-weight: 900;
+  font-size: 36px;
+  letter-spacing: -.09em;
+  overflow: hidden;
+}
+
+.overlap-preview {
+  position: relative;
+}
+
+.overlap-preview i,
+.overlap-preview b {
+  font-style: normal;
+  position: absolute;
+  font-size: 48px;
+  letter-spacing: -.1em;
+}
+
+.overlap-preview i {
+  left: 16px;
+  color: #0569bd;
+}
+
+.overlap-preview b {
+  right: 12px;
+  color: #4da8f0;
+  mix-blend-mode: screen;
+}
+
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 14px;
+  max-width: 330px;
+}
+
+.color-swatch,
+.custom-color {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #292929;
+  background: var(--swatch);
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.color-swatch.selected {
+  outline: 2px solid var(--swatch);
+  outline-offset: 4px;
+  border-color: #000;
+}
+
+.color-swatch.selected:after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid #000;
+  border-bottom: 2px solid #000;
+  transform: rotate(-45deg);
+  position: absolute;
+}
+
+.custom-color {
+  background: #151515;
+  border-style: dashed;
+  color: #aaa;
+  font-size: 27px;
+}
+
+.custom-color input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+}
+
+.setting-row strong {
+  display: block;
+  font-size: 14px;
+}
+
+.setting-row small {
+  display: block;
+  color: #777;
+  font-size: 11px;
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+.setting-row input {
+  accent-color: var(--time-color);
+  width: 20px;
+  height: 20px;
+}
+
+.settings-note {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #555;
+  padding: 8px 0 25px;
+}
+
+.style-overlap .clock-time {
+  letter-spacing: -.115em;
+  text-shadow:
+    -.055em 0 0 rgba(0,93,185,.82),
+    .055em 0 0 rgba(77,168,240,.72);
+  filter: saturate(1.12);
+}
+
+.style-overlap .clock-main {
+  overflow: visible;
+}
+
+.style-overlap .clock-time {
+  transform: scale(1.035) translateX(-.035em);
+}
+
+@media (orientation:portrait) {
+  .clock-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    gap: 0;
+    padding: 8vh 0 12vh;
+  }
+
+  .clock-main {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .clock-time {
+    font-size: clamp(5.5rem,29vw,15rem);
+    letter-spacing: -.105em;
+  }
+
+  .clock-side {
+    height: auto;
+    flex-direction: row;
+    align-items: flex-end;
+    padding: 0 8vw 3vh;
+  }
+
+  .date-day {
+    font-size: clamp(1.1rem,5vw,1.8rem);
+  }
+
+  .date-month {
+    font-size: 9px;
+  }
+
+  .mini-time {
+    font-size: clamp(1.4rem,6vw,2rem);
+  }
+
+  .mode-indicator {
+    right: 5vw;
+    top: auto;
+    bottom: 50%;
+    transform: translateY(50%);
+  }
+
+  .tool-display {
+    font-size: clamp(4.5rem,21vw,9rem);
+  }
+
+  .stopwatch-display {
+    font-size: clamp(3.5rem,16vw,7rem);
+  }
+}
+
+@media (max-width:370px) {
+  .clock-time {
+    font-size: 26vw;
+  }
+
+  .clock-side {
+    padding-left: 5vw;
+    padding-right: 8vw;
+  }
+
+  .settings-trigger {
+    width: 36px;
+    height: 36px;
+  }
+}
