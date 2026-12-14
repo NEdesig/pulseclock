@@ -1,0 +1,204 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>PulseClock</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app" class="app style-classic">
+
+    <section class="screen active" id="clockScreen" aria-label="Часы">
+      <div class="clock-layout">
+        <div class="clock-main">
+          <div class="clock-time" id="clockTime">00:00</div>
+        </div>
+
+        <aside class="clock-side">
+          <div class="date-block">
+            <div class="date-day" id="dateDay">ПН, 14</div>
+            <div class="date-month" id="dateMonth">ДЕКАБРЯ</div>
+          </div>
+
+          <div class="side-bottom">
+            <div class="mini-label">LOCAL TIME</div>
+            <div class="mini-time" id="miniTime">00:00</div>
+          </div>
+        </aside>
+      </div>
+
+      <button class="settings-trigger" id="openSettings"
+        aria-label="Настройки" title="Настройки">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm9 4.8a8.8 8.8 0 0 0-.1-1.6l2-1.5-2-3.5-2.4 1a8.5 8.5 0 0 0-2.7-1.6L15.4 3h-4l-.4 2.8a8.5 8.5 0 0 0-2.7 1.6l-2.4-1-2 3.5 2 1.5a8.8 8.8 0 0 0 0 3.2l-2 1.5 2 3.5 2.4-1a8.5 8.5 0 0 0 2.7 1.6l.4 2.8h4l.4-2.8a8.5 8.5 0 0 0 2.7-1.6l2.4 1 2-3.5-2-1.5a8.8 8.8 0 0 0 .1-1.6Z"/>
+        </svg>
+      </button>
+    </section>
+
+    <section class="screen" id="timerScreen" aria-label="Таймер">
+      <div class="tool-screen">
+        <div class="mode-kicker">TIMER</div>
+        <div class="tool-display" id="timerDisplay">05:00</div>
+
+        <div class="timer-progress">
+          <div id="timerProgress"></div>
+        </div>
+
+        <div class="time-entry" id="timerEntry">
+          <label>
+            <span>МИН</span>
+            <input id="timerMinutes" type="number"
+              inputmode="numeric" min="0" max="999" value="5">
+          </label>
+
+          <span class="entry-colon">:</span>
+
+          <label>
+            <span>СЕК</span>
+            <input id="timerSeconds" type="number"
+              inputmode="numeric" min="0" max="59" value="0">
+          </label>
+        </div>
+
+        <div class="controls">
+          <button class="control-button secondary" id="timerReset">Сброс</button>
+          <button class="control-button primary" id="timerStart">Старт</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="stopwatchScreen" aria-label="Секундомер">
+      <div class="tool-screen">
+        <div class="mode-kicker">STOPWATCH</div>
+
+        <div class="tool-display stopwatch-display" id="stopwatchDisplay">
+          00:00<span>.00</span>
+        </div>
+
+        <div class="stopwatch-hint" id="stopwatchHint">
+          ГОТОВ К ЗАПУСКУ
+        </div>
+
+        <div class="controls">
+          <button class="control-button secondary" id="stopwatchReset">
+            Сброс
+          </button>
+          <button class="control-button primary" id="stopwatchStart">
+            Старт
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen settings-screen" id="settingsScreen"
+      aria-label="Настройки">
+
+      <header class="settings-header">
+        <button class="back-button" id="closeSettings"
+          aria-label="Назад">←</button>
+
+        <div>
+          <div class="mode-kicker">PULSECLOCK</div>
+          <h1>Настройки</h1>
+        </div>
+      </header>
+
+      <div class="settings-content">
+
+        <section class="setting-group">
+          <div class="setting-title">ВНЕШНИЙ ВИД</div>
+
+          <div class="style-options">
+            <button class="style-option selected" data-style="classic">
+              <span class="style-preview classic-preview">13:25</span>
+              <span>Классический</span>
+            </button>
+
+            <button class="style-option" data-style="overlap">
+              <span class="style-preview overlap-preview">
+                <i>13</i><b>25</b>
+              </span>
+              <span>Overlap</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="setting-group">
+          <div class="setting-title">ЦВЕТ ВРЕМЕНИ</div>
+
+          <div class="color-grid" id="colorGrid">
+            <button class="color-swatch" data-color="#83A9EA"
+              style="--swatch:#83A9EA" aria-label="Голубой"></button>
+
+            <button class="color-swatch" data-color="#4DA8F0"
+              style="--swatch:#4DA8F0" aria-label="Синий"></button>
+
+            <button class="color-swatch" data-color="#FFFFFF"
+              style="--swatch:#FFFFFF" aria-label="Белый"></button>
+
+            <button class="color-swatch" data-color="#B6E36B"
+              style="--swatch:#B6E36B" aria-label="Лаймовый"></button>
+
+            <button class="color-swatch" data-color="#FF9B54"
+              style="--swatch:#FF9B54" aria-label="Оранжевый"></button>
+
+            <button class="color-swatch" data-color="#F16B75"
+              style="--swatch:#F16B75" aria-label="Красный"></button>
+
+            <button class="color-swatch" data-color="#C39AF5"
+              style="--swatch:#C39AF5" aria-label="Фиолетовый"></button>
+
+            <label class="custom-color" title="Свой цвет">
+              <input type="color" id="customColor" value="#83a9ea">
+              <span>+</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="setting-group">
+          <div class="setting-title">ПОВЕДЕНИЕ</div>
+
+          <div class="setting-row">
+            <div>
+              <strong>24-часовой формат</strong>
+              <small>Отображать время от 00:00 до 23:59</small>
+            </div>
+            <input type="checkbox" id="format24" checked>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Вибрация по завершении</strong>
+              <small>Если устройство поддерживает вибрацию</small>
+            </div>
+            <input type="checkbox" id="vibration" checked>
+          </div>
+        </section>
+
+        <div class="settings-note">
+          Переключение режимов — вертикальным свайпом по экрану часов.
+        </div>
+      </div>
+    </section>
+
+    <nav class="mode-indicator" id="modeIndicator" aria-label="Режим">
+      <span class="active"></span>
+      <span></span>
+      <span></span>
+    </nav>
+
+    <div class="swipe-hint" id="swipeHint">
+      ЛИСТАЙ ВВЕРХ ИЛИ ВНИЗ
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
